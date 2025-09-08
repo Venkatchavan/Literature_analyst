@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literary Analyst Agent - Futuristic AI Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/futuristic.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/mobile.css') }}" rel="stylesheet">
+    <meta name="theme-color" content="#00d4ff">
+    <meta name="description" content="Next-generation AI-powered literary analysis platform with advanced analytics and insights">
+    <meta name="keywords" content="literary analysis, AI, text analysis, themes, characters">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --secondary-gradient: linear-gradient(45deg, #00d4ff, #5b86e5, #36d1dc);
+            --accent-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --dark-gradient: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 50%, #2d2d2d 100%);
+            --neon-blue: #00d4ff;
+            --neon-purple: #b794f6;
+            --neon-green: #48bb78;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--dark-gradient);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+        }
+
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(30px) rotate(240deg); }
+        }
+
+        .particle:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-delay: -1s; }
+        .particle:nth-child(2) { width: 120px; height: 120px; left: 20%; animation-delay: -2s; background: rgba(183, 148, 246, 0.3); }
+        .particle:nth-child(3) { width: 60px; height: 60px; left: 70%; animation-delay: -3s; }
+        .particle:nth-child(4) { width: 100px; height: 100px; left: 80%; animation-delay: -4s; background: rgba(72, 187, 120, 0.3); }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Futuristic Header */
+        .futuristic-header {
+            font-family: 'Orbitron', monospace;
+            background: var(--primary-gradient);
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .futuristic-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .logo-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
+            to { text-shadow: 0 0 50px rgba(0, 212, 255, 0.8), 0 0 60px rgba(183, 148, 246, 0.6); }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            opacity: 0.9;
+            margin-top: 1rem;
+            font-weight: 300;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            background: var(--secondary-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Upload Area */
+        .upload-zone {
+            border: 2px dashed var(--neon-blue);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--neon-purple);
+            background: rgba(183, 148, 246, 0.1);
+            transform: scale(1.02);
+        }
+
+        .upload-zone.dragover {
+            border-color: var(--neon-green);
+            background: rgba(72, 187, 120, 0.1);
+            transform: scale(1.05);
+        }
+
+        /* Form Controls */
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: #ffffff;
+            padding: 0.8rem 1.2rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            color: #ffffff;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Buttons */
+        .btn-futuristic {
+            background: var(--secondary-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-futuristic:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-futuristic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-futuristic:hover::before {
+            left: 100%;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 3rem 0;
+        }
+
+        .quick-btn {
+            padding: 1rem 2rem;
+            border: 2px solid var(--neon-blue);
+            background: transparent;
+            color: var(--neon-blue);
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .quick-btn:hover {
+            background: var(--neon-blue);
+            color: #000;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--neon-blue);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .futuristic-header {
+                padding: 4rem 0;
+            }
+            
+            .logo-title {
+                font-size: 2.5rem;
+                letter-spacing: 1px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin: 2rem 0;
+            }
+            
+            .status-badge {
+                top: 1rem;
+                right: 1rem;
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .upload-zone {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .quick-btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(0, 212, 255, 0.3);
+            border-top: 3px solid var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Modal Styling */
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-body {
+            color: #ffffff;
+        }
+
+        .modal-body pre {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            color: var(--neon-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Status Badge -->
+    <div class="status-badge glass-card">
+        {% if ai_available %}
+            <span class="text-success"><i class="fas fa-robot"></i> AI ONLINE</span>
+        {% else %}
+            <span class="text-warning"><i class="fas fa-microchip"></i> SIMPLE MODE</span>
+        {% endif %}
+    </div>
+
+    <!-- Futuristic Header -->
+    <header class="futuristic-header">
+        <div class="container text-center">
+            <h1 class="logo-title neon-text">
+                <i class="fas fa-brain"></i> <span data-type="LITERARY ANALYST">LITERARY ANALYST</span>
+            </h1>
+            <p class="subtitle">
+                Next-Generation AI-Powered Literary Analysis Platform
+            </p>
+            <div class="mt-4">
+                <span class="badge bg-light text-dark me-2 holographic">
+                    <i class="fas fa-chart-line"></i> Advanced Analytics
+                </span>
+                <span class="badge bg-light text-dark me-2 holographic">
+                    <i class="fas fa-robot"></i> AI-Powered
+                </span>
+                <span class="badge bg-light text-dark holographic">
+                    <i class="fas fa-mobile-alt"></i> Responsive
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-warning alert-dismissible fade show glass-card mb-4" role="alert">
+                        <i class="fas fa-exclamation-triangle"></i> {{ message }}
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Feature Cards -->
+        <div class="feature-grid">
+            <div class="glass-card feature-card text-center">
+                <i class="fas fa-chart-bar feature-icon"></i>
+                <h5 class="mb-3">Statistical Analysis</h5>
+                <p class="text-light">Comprehensive word count, sentence analysis, and reading time calculations with advanced metrics.</p>
+            </div>
+            <div class="glass-card feature-card text-center">
+                <i class="fas fa-theater-masks feature-icon"></i>
+                <h5 class="mb-3">Theme Detection</h5>
+                <p class="text-light">AI-powered identification of literary themes including isolation, love, conflict, and symbolic elements.</p>
+            </div>
+            <div class="glass-card feature-card text-center">
+                <i class="fas fa-users feature-icon"></i>
+                <h5 class="mb-3">Character Analysis</h5>
+                <p class="text-light">Smart detection of main characters, relationships, and character development patterns.</p>
+            </div>
+            <div class="glass-card feature-card text-center">
+                <i class="fas fa-brain feature-icon"></i>
+                <h5 class="mb-3">AI Insights</h5>
+                <p class="text-light">Deep semantic analysis using cutting-edge language models for profound literary understanding.</p>
+            </div>
+        </div>
+
+        <!-- Analysis Interface -->
+        <div class="row g-4 my-5">
+            <!-- File Upload Section -->
+            <div class="col-lg-6">
+                <div class="glass-card h-100 p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="fas fa-cloud-upload-alt me-3 fs-4 text-info"></i>
+                        <h5 class="mb-0">Upload Document</h5>
+                    </div>
+                    
+                    <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                        <div class="upload-zone" id="uploadZone">
+                            <i class="fas fa-file-upload fa-3x mb-3 text-info"></i>
+                            <h6>Drag & Drop or Click to Upload</h6>
+                            <p class="text-muted mb-3">Supports .txt and .md files (Max 16MB)</p>
+                            <input type="file" class="form-control" id="file" name="file" accept=".txt,.md" required style="display: none;">
+                            <button type="button" class="btn btn-outline-info" onclick="document.getElementById('file').click()">
+                                <i class="fas fa-folder-open"></i> Browse Files
+                            </button>
+                        </div>
+                        
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Analysis Mode</label>
+                                <select class="form-select" name="analysis_mode">
+                                    <option value="simple">Simple Analysis</option>
+                                    {% if ai_available %}
+                                        <option value="ai">AI-Powered Analysis</option>
+                                    {% endif %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">AI Query</label>
+                                <input type="text" class="form-control" name="query" 
+                                       placeholder="e.g., Analyze themes of isolation" 
+                                       value="Perform a comprehensive literary analysis">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-futuristic w-100 mt-4">
+                            <i class="fas fa-search"></i> Analyze Document
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Text Input Section -->
+            <div class="col-lg-6">
+                <div class="glass-card h-100 p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="fas fa-edit me-3 fs-4 text-success"></i>
+                        <h5 class="mb-0">Direct Text Input</h5>
+                    </div>
+                    
+                    <form action="/analyze" method="post" id="textForm">
+                        <div class="mb-3">
+                            <label class="form-label">Literary Text</label>
+                            <textarea class="form-control" name="text_content" rows="8" 
+                                      placeholder="Paste your literary text here for instant analysis..." required></textarea>
+                        </div>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Analysis Mode</label>
+                                <select class="form-select" name="analysis_mode">
+                                    <option value="simple">Simple Analysis</option>
+                                    {% if ai_available %}
+                                        <option value="ai">AI-Powered Analysis</option>
+                                    {% endif %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">AI Query</label>
+                                <input type="text" class="form-control" name="query" 
+                                       placeholder="e.g., Analyze character development" 
+                                       value="Perform a comprehensive literary analysis">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-futuristic w-100 mt-4">
+                            <i class="fas fa-search"></i> Analyze Text
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="text-center">
+            <h5 class="mb-4">Quick Actions</h5>
+            <div class="quick-actions">
+                <a href="/sample" class="quick-btn">
+                    <i class="fas fa-book"></i> Try Sample Book
+                </a>
+                <button class="quick-btn" onclick="showAPIInfo()">
+                    <i class="fas fa-code"></i> API Documentation
+                </button>
+                <button class="quick-btn" onclick="checkStatus()">
+                    <i class="fas fa-heartbeat"></i> System Status
+                </button>
+            </div>
+        </div>
+
+        <!-- API Info Modal -->
+        <div class="modal fade" id="apiModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fas fa-code"></i> API Documentation</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <h6><i class="fas fa-search"></i> Analyze Text</h6>
+                        <pre><code>POST /api/analyze
+Content-Type: application/json
+
+{
+    "text": "Your literary text here...",
+    "mode": "simple" | "ai",
+    "query": "Analysis query for AI mode"
+}</code></pre>
+                        
+                        <h6 class="mt-3"><i class="fas fa-heartbeat"></i> Check Status</h6>
+                        <pre><code>GET /api/status</code></pre>
+                        
+                        <h6 class="mt-3"><i class="fas fa-download"></i> Response Format</h6>
+                        <pre><code>{
+    "stats": {
+        "words": 1000,
+        "sentences": 50,
+        "paragraphs": 10,
+        "reading_time": 4.0
+    },
+    "themes": {
+        "isolation": 5,
+        "love": 3
+    },
+    "characters": ["Alice", "Bob"],
+    "word_frequency": [["the", 50], ["and", 30]]
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/futuristic.js') }}"></script>
+    <script>
+        // Drag & Drop Functionality
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('file');
+
+        uploadZone.addEventListener('click', () => fileInput.click());
+
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                updateFileDisplay(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                updateFileDisplay(e.target.files[0]);
+            }
+        });
+
+        function updateFileDisplay(file) {
+            const uploadContent = uploadZone.querySelector('h6');
+            uploadContent.innerHTML = `<i class="fas fa-file-alt"></i> ${file.name}`;
+        }
+
+        // Form Submission with Loading
+        document.getElementById('uploadForm').addEventListener('submit', showLoading);
+        document.getElementById('textForm').addEventListener('submit', showLoading);
+
+        function showLoading() {
+            document.getElementById('loadingSpinner').style.display = 'block';
+        }
+
+        // API Functions
+        function showAPIInfo() {
+            new bootstrap.Modal(document.getElementById('apiModal')).show();
+        }
+        
+        async function checkStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                
+                const statusModal = new bootstrap.Modal(document.createElement('div'));
+                const modalElement = document.createElement('div');
+                modalElement.className = 'modal fade';
+                modalElement.innerHTML = `
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title"><i class="fas fa-heartbeat"></i> System Status</h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="glass-card p-3 text-center">
+                                            <i class="fas fa-server fa-2x text-success mb-2"></i>
+                                            <h6>Server Status</h6>
+                                            <span class="badge bg-success">${data.status.toUpperCase()}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="glass-card p-3 text-center">
+                                            <i class="fas fa-robot fa-2x ${data.ai_available ? 'text-success' : 'text-warning'} mb-2"></i>
+                                            <h6>AI Status</h6>
+                                            <span class="badge ${data.ai_available ? 'bg-success' : 'bg-warning'}">${data.ai_available ? 'AVAILABLE' : 'OFFLINE'}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 text-center">
+                                    <small class="text-muted">Last checked: ${new Date(data.timestamp).toLocaleString()}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modalElement);
+                new bootstrap.Modal(modalElement).show();
+                
+                modalElement.addEventListener('hidden.bs.modal', () => {
+                    document.body.removeChild(modalElement);
+                });
+            } catch (error) {
+                alert('Error checking status: ' + error);
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add some interactive particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.cssText = `
+                position: fixed;
+                width: 4px;
+                height: 4px;
+                background: #00d4ff;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: -1;
+                opacity: 0.7;
+            `;
+            
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = window.innerHeight + 'px';
+            
+            document.body.appendChild(particle);
+            
+            const animation = particle.animate([
+                { transform: 'translateY(0px)', opacity: 0.7 },
+                { transform: `translateY(-${window.innerHeight + 100}px)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'linear'
+            });
+            
+            animation.onfinish = () => particle.remove();
+        }
+
+        // Create particles periodically
+        setInterval(createParticle, 500);
+    </script>
+</body>
+</html>

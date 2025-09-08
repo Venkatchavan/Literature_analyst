@@ -1,0 +1,378 @@
+/* Advanced Futuristic Styles for Literary Analyst Agent */
+
+/* Dark Mode Toggle */
+.theme-toggle {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    z-index: 1000;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 0.8rem;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+/* Advanced Animations */
+@keyframes matrix-rain {
+    0% { transform: translateY(-100vh); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.matrix-char {
+    position: absolute;
+    color: var(--neon-blue);
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    opacity: 0.3;
+    animation: matrix-rain 8s linear infinite;
+}
+
+/* Holographic Effects */
+.holographic {
+    position: relative;
+    background: linear-gradient(45deg, transparent 30%, rgba(0, 212, 255, 0.1) 50%, transparent 70%);
+    background-size: 200% 200%;
+    animation: hologram 3s ease-in-out infinite;
+}
+
+@keyframes hologram {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Cyber Grid */
+.cyber-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    animation: grid-move 20s linear infinite;
+}
+
+@keyframes grid-move {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(20px, 20px); }
+}
+
+/* Neon Text Effects */
+.neon-text {
+    color: var(--neon-blue);
+    text-shadow: 
+        0 0 5px var(--neon-blue),
+        0 0 10px var(--neon-blue),
+        0 0 20px var(--neon-blue),
+        0 0 40px var(--neon-blue);
+    animation: neon-flicker 2s infinite alternate;
+}
+
+@keyframes neon-flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        text-shadow: 
+            0 0 5px var(--neon-blue),
+            0 0 10px var(--neon-blue),
+            0 0 20px var(--neon-blue),
+            0 0 40px var(--neon-blue);
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+    }
+}
+
+/* Glitch Effects */
+.glitch {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch::before {
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+    color: #ff0040;
+    z-index: -1;
+}
+
+.glitch::after {
+    animation: glitch-anim2 1s infinite linear alternate-reverse;
+    color: #00ff40;
+    z-index: -2;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(64px, 9999px, 66px, 0); }
+    5% { clip: rect(30px, 9999px, 36px, 0); }
+    10% { clip: rect(87px, 9999px, 93px, 0); }
+    15% { clip: rect(10px, 9999px, 15px, 0); }
+    20% { clip: rect(69px, 9999px, 74px, 0); }
+    100% { clip: rect(73px, 9999px, 76px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(65px, 9999px, 119px, 0); }
+    25% { clip: rect(17px, 9999px, 34px, 0); }
+    50% { clip: rect(88px, 9999px, 90px, 0); }
+    75% { clip: rect(40px, 9999px, 50px, 0); }
+    100% { clip: rect(30px, 9999px, 35px, 0); }
+}
+
+/* Scanlines Effect */
+.scanlines {
+    position: relative;
+    overflow: hidden;
+}
+
+.scanlines::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 212, 255, 0.03) 2px,
+        rgba(0, 212, 255, 0.03) 4px
+    );
+    animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+}
+
+/* Data Stream */
+.data-stream {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.data-flow {
+    position: absolute;
+    right: 0;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, var(--neon-blue), transparent);
+    animation: data-flow 3s linear infinite;
+}
+
+@keyframes data-flow {
+    0% { top: -100px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 100vh; opacity: 0; }
+}
+
+/* Circuit Pattern */
+.circuit-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M50 0v20M50 80v20M0 50h20M80 50h20M20 20h10v10h10V20h10v10h10v10h-10v10h-10V40H30v10H20V30zM60 60h10v10h10V60h10v10h10v10h-10v10h-10V80H70v10H60V70z' fill='none' stroke='rgba(0,212,255,0.1)' stroke-width='1'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    animation: circuit-pulse 4s ease-in-out infinite;
+}
+
+@keyframes circuit-pulse {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.3; }
+}
+
+/* Loading Animations */
+.quantum-loader {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(0, 212, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--neon-blue);
+    animation: quantum-spin 1s ease-in-out infinite;
+}
+
+@keyframes quantum-spin {
+    to { transform: rotate(360deg) scale(1.1); }
+}
+
+/* Responsive Enhancements */
+@media (max-width: 1200px) {
+    .particle {
+        display: none;
+    }
+    
+    .data-stream {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .theme-toggle {
+        bottom: 1rem;
+        left: 1rem;
+        padding: 0.6rem;
+    }
+    
+    .matrix-bg {
+        display: none;
+    }
+    
+    .cyber-grid {
+        background-size: 15px 15px;
+    }
+    
+    .neon-text {
+        text-shadow: 
+            0 0 2px var(--neon-blue),
+            0 0 5px var(--neon-blue);
+    }
+}
+
+@media (max-width: 576px) {
+    .circuit-bg {
+        display: none;
+    }
+    
+    .scanlines::before {
+        display: none;
+    }
+    
+    .holographic {
+        background: none;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) {
+    .feature-card:hover,
+    .metric-card:hover,
+    .analysis-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+    
+    .theme-badge:hover,
+    .character-badge:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+/* High Performance Mode */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .particle,
+    .matrix-bg,
+    .data-stream,
+    .cyber-grid,
+    .scanlines::before {
+        display: none !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .bg-animation,
+    .status-badge,
+    .theme-toggle,
+    .particle,
+    .matrix-bg,
+    .data-stream,
+    .cyber-grid {
+        display: none !important;
+    }
+    
+    .glass-card {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+    }
+    
+    .result-header {
+        background: #333 !important;
+        color: white !important;
+    }
+}
+
+/* Accessibility Improvements */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.focus-visible {
+    outline: 2px solid var(--neon-blue) !important;
+    outline-offset: 2px !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--neon-blue);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-purple);
+}

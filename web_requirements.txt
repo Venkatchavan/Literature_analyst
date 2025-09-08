@@ -1,0 +1,25 @@
+# Flask Web Application Requirements
+# Packages for Flask web interface
+
+# Web Framework
+flask==2.3.3
+
+# Data Visualization
+plotly==5.17.0
+pandas==2.0.3
+
+# Security
+werkzeug==2.3.7
+
+# Chart.js for Flask (included via CDN in templates)
+# Bootstrap CSS (included via CDN in templates)
+
+# Core analysis dependencies (from main requirements.txt)
+requests==2.31.0
+beautifulsoup4==4.12.2
+sentence-transformers==2.2.2
+
+# Optional AI dependencies (install if using Ollama)
+# langgraph==0.0.62
+# langchain-community==0.0.38
+# chromadb==0.4.17

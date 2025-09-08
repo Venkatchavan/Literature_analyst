@@ -1,0 +1,471 @@
+/* Mobile-Specific Optimizations for Literary Analyst Agent */
+
+/* Mobile-Only Styles */
+@media screen and (max-width: 768px) {
+    /* Enhanced Touch Targets */
+    .btn, .form-control, .form-select, .upload-zone {
+        min-height: 44px; /* iOS guideline for touch targets */
+        min-width: 44px;
+    }
+
+    /* Improved Typography for Mobile */
+    body {
+        font-size: 16px; /* Prevent zoom on iOS */
+        line-height: 1.6;
+    }
+
+    .logo-title {
+        font-size: 2.5rem !important;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    /* Mobile Navigation */
+    .mobile-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border-top: 1px solid var(--glass-border);
+        padding: 1rem;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-around;
+    }
+
+    .mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        font-size: 0.8rem;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-nav-item:hover,
+    .mobile-nav-item.active {
+        color: var(--neon-blue);
+        transform: translateY(-2px);
+    }
+
+    .mobile-nav-item i {
+        font-size: 1.2rem;
+        margin-bottom: 0.3rem;
+    }
+
+    /* Mobile Form Improvements */
+    .form-floating > .form-control {
+        padding-top: 1.625rem;
+        padding-bottom: 0.625rem;
+    }
+
+    .form-floating > label {
+        padding: 1rem 0.75rem;
+    }
+
+    /* Mobile Upload Zone */
+    .upload-zone {
+        padding: 2rem 1rem;
+        border-width: 3px; /* Thicker for easier visibility */
+    }
+
+    /* Mobile Cards */
+    .glass-card {
+        margin-bottom: 1rem;
+        border-radius: 15px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    /* Mobile Metrics */
+    .metric-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .metric-value {
+        font-size: 2rem !important;
+    }
+
+    /* Mobile Charts */
+    .chart-container {
+        height: 250px !important;
+    }
+
+    /* Mobile Status Badge */
+    .status-badge {
+        top: 0.5rem;
+        right: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    /* Mobile Theme Toggle */
+    .theme-toggle {
+        bottom: 80px; /* Above mobile nav */
+        left: 1rem;
+        width: 50px;
+        height: 50px;
+        padding: 0.6rem;
+    }
+
+    /* Voice Control Mobile */
+    .voice-control {
+        bottom: 80px !important; /* Above mobile nav */
+        right: 1rem !important;
+        width: 50px !important;
+        height: 50px !important;
+    }
+
+    /* Mobile Text Areas */
+    textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    /* Mobile Notifications */
+    .notification {
+        top: 1rem !important;
+        left: 1rem !important;
+        right: 1rem !important;
+        max-width: none !important;
+    }
+
+    /* Mobile Modal */
+    .modal-dialog {
+        margin: 1rem;
+        max-width: none;
+    }
+
+    .modal-content {
+        border-radius: 15px;
+    }
+
+    /* Mobile Analysis Cards */
+    .analysis-card {
+        margin-bottom: 1rem;
+    }
+
+    .analysis-card .card-header {
+        padding: 1rem;
+    }
+
+    .analysis-card .p-4 {
+        padding: 1rem !important;
+    }
+
+    /* Mobile Export Buttons */
+    .export-btn {
+        margin-bottom: 0.5rem;
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    /* Mobile Theme Badges */
+    .theme-badge,
+    .character-badge {
+        margin: 0.2rem;
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    /* Mobile Word Table */
+    .word-table {
+        font-size: 0.9rem;
+    }
+
+    .word-table th,
+    .word-table td {
+        padding: 0.6rem 0.8rem;
+    }
+
+    /* Mobile Text Preview */
+    .text-preview {
+        padding: 1rem;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    /* Mobile AI Analysis */
+    .ai-analysis {
+        padding: 1rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* Hide desktop-only elements */
+    .data-stream,
+    .matrix-bg,
+    .cyber-grid {
+        display: none !important;
+    }
+
+    /* Reduce particle count */
+    .particle {
+        display: none !important;
+    }
+
+    /* Simplify animations for performance */
+    .feature-card:hover,
+    .metric-card:hover,
+    .analysis-card:hover {
+        transform: none !important;
+    }
+
+    /* Mobile-friendly loading */
+    .loading-spinner .spinner {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* iPhone Specific Optimizations */
+@media screen and (max-width: 480px) and (-webkit-min-device-pixel-ratio: 2) {
+    /* iPhone safe areas */
+    .container {
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+    }
+
+    .mobile-nav {
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    /* iPhone specific typography */
+    .logo-title {
+        font-size: 2rem !important;
+    }
+
+    .subtitle {
+        font-size: 1rem !important;
+    }
+
+    /* iPhone form optimization */
+    .form-control,
+    .form-select {
+        font-size: 16px; /* Prevent zoom */
+        border-radius: 12px;
+    }
+
+    /* iPhone upload zone */
+    .upload-zone {
+        padding: 1.5rem 1rem;
+        border-radius: 15px;
+    }
+}
+
+/* Android Specific Optimizations */
+@media screen and (max-width: 480px) and (not (-webkit-min-device-pixel-ratio: 2)) {
+    /* Android material design touches */
+    .btn {
+        border-radius: 8px;
+        text-transform: none;
+    }
+
+    .glass-card {
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Android-style ripple effects */
+    .btn-futuristic,
+    .export-btn {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-futuristic::after,
+    .export-btn::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.3s, height 0.3s;
+    }
+
+    .btn-futuristic:active::after,
+    .export-btn:active::after {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+/* Tablet Landscape Optimizations */
+@media screen and (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+    .container {
+        max-width: 95%;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .row.g-4 > .col-lg-6 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+}
+
+/* Foldable Device Support */
+@media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+    /* Optimizations for foldable phones in tablet mode */
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .glass-card {
+        padding: 1.5rem;
+    }
+
+    .metric-card {
+        padding: 2rem 1rem;
+    }
+}
+
+/* High DPI Displays */
+@media screen and (min-resolution: 2dppx) {
+    /* Sharper graphics for retina displays */
+    .glass-card {
+        backdrop-filter: blur(25px);
+    }
+
+    .neon-text {
+        text-shadow: 
+            0 0 3px var(--neon-blue),
+            0 0 6px var(--neon-blue),
+            0 0 12px var(--neon-blue),
+            0 0 24px var(--neon-blue);
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    /* Remove hover effects on touch devices */
+    .feature-card:hover,
+    .metric-card:hover,
+    .analysis-card:hover,
+    .theme-badge:hover,
+    .character-badge:hover,
+    .quick-btn:hover,
+    .export-btn:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Add touch feedback instead */
+    .feature-card:active,
+    .metric-card:active,
+    .analysis-card:active {
+        transform: scale(0.98);
+        transition: transform 0.1s ease;
+    }
+
+    .btn:active {
+        transform: scale(0.95);
+    }
+
+    /* Larger touch targets */
+    .theme-toggle,
+    .voice-control {
+        width: 56px !important;
+        height: 56px !important;
+    }
+}
+
+/* Accessibility for Mobile */
+@media screen and (max-width: 768px) {
+    /* High contrast mode */
+    @media (prefers-contrast: high) {
+        .glass-card {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--neon-blue);
+        }
+
+        .text-muted {
+            color: #ffffff !important;
+        }
+    }
+
+    /* Reduced motion on mobile */
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+
+        .loading-spinner .spinner {
+            animation: none;
+            border: 3px solid var(--neon-blue);
+        }
+    }
+
+    /* Large text support */
+    @media (prefers-font-size: large) {
+        body {
+            font-size: 18px;
+        }
+
+        .btn,
+        .form-control,
+        .form-select {
+            font-size: 18px;
+            padding: 1rem 1.5rem;
+        }
+    }
+}
+
+/* Progressive Enhancement */
+@supports (backdrop-filter: blur(20px)) {
+    /* Enhanced glass effect for supporting browsers */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px) saturate(180%);
+    }
+}
+
+@supports not (backdrop-filter: blur(20px)) {
+    /* Fallback for older browsers */
+    .glass-card {
+        background: rgba(0, 0, 0, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Print styles for mobile */
+@media print {
+    .mobile-nav,
+    .theme-toggle,
+    .voice-control,
+    .status-badge {
+        display: none !important;
+    }
+
+    .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .glass-card {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+    }
+}

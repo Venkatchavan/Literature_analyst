@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - Literary Analyst Agent</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/futuristic.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/mobile.css') }}" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --secondary-gradient: linear-gradient(45deg, #00d4ff, #5b86e5, #36d1dc);
+            --accent-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --dark-gradient: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 50%, #2d2d2d 100%);
+            --neon-blue: #00d4ff;
+            --neon-purple: #b794f6;
+            --neon-green: #48bb78;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--dark-gradient);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Header */
+        .result-header {
+            background: var(--primary-gradient);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .result-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
+            to { text-shadow: 0 0 50px rgba(0, 212, 255, 0.8), 0 0 60px rgba(183, 148, 246, 0.6); }
+        }
+
+        /* Metric Cards */
+        .metric-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .metric-card:hover::before {
+            left: 100%;
+        }
+
+        .metric-icon {
+            font-size: 3rem;
+            background: var(--secondary-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .metric-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Text Preview */
+        .text-preview {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--neon-blue);
+            border-radius: 10px;
+            padding: 1.5rem;
+            font-family: 'Georgia', serif;
+            line-height: 1.7;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .text-preview::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            color: var(--neon-blue);
+            opacity: 0.3;
+        }
+
+        /* Analysis Cards */
+        .analysis-card {
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .analysis-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+        }
+
+        .card-header h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .card-header i {
+            color: var(--neon-blue);
+            margin-right: 0.5rem;
+        }
+
+        /* Theme Badges */
+        .theme-badge {
+            background: var(--secondary-gradient);
+            border: none;
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+            margin: 0.3rem;
+            font-weight: 500;
+            color: #000;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .theme-badge:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Character Badges */
+        .character-badge {
+            background: rgba(72, 187, 120, 0.2);
+            border: 1px solid var(--neon-green);
+            border-radius: 20px;
+            padding: 0.8rem 1.2rem;
+            margin: 0.3rem;
+            color: var(--neon-green);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .character-badge:hover {
+            background: var(--neon-green);
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        /* Charts */
+        .chart-container {
+            position: relative;
+            height: 350px;
+            padding: 1rem;
+        }
+
+        /* Export Buttons */
+        .export-btn {
+            background: var(--secondary-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            color: #000;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.4);
+            color: #000;
+        }
+
+        .export-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .export-btn:hover::before {
+            left: 100%;
+        }
+
+        /* AI Analysis */
+        .ai-analysis {
+            background: rgba(183, 148, 246, 0.1);
+            border: 1px solid rgba(183, 148, 246, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .result-header {
+                padding: 3rem 0;
+            }
+            
+            .result-title {
+                font-size: 2rem;
+            }
+            
+            .metric-value {
+                font-size: 2rem;
+            }
+            
+            .chart-container {
+                height: 250px;
+            }
+            
+            .export-btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .text-preview {
+                padding: 1rem;
+            }
+            
+            .metric-icon {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading animation for charts */
+        .chart-loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(0, 212, 255, 0.3);
+            border-top: 3px solid var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Word frequency table */
+        .word-table {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .word-table th {
+            background: rgba(0, 212, 255, 0.2);
+            border: none;
+            padding: 1rem;
+            color: var(--neon-blue);
+        }
+
+        .word-table td {
+            border: none;
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .word-count-badge {
+            background: var(--neon-blue);
+            color: #000;
+            border-radius: 15px;
+            padding: 0.3rem 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+
+    <!-- Header -->
+    <header class="result-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="result-title">
+                        <i class="fas fa-chart-line"></i> ANALYSIS COMPLETE
+                    </h1>
+                    <div class="mt-3">
+                        <span class="badge bg-light text-dark me-2">
+                            <i class="fas fa-file-alt"></i> {{ filename }}
+                        </span>
+                        <span class="badge bg-light text-dark me-2">
+                            <i class="fas fa-database"></i> {{ result.file_size | default(0) }} characters
+                        </span>
+                        <span class="badge bg-light text-dark">
+                            <i class="fas fa-calendar"></i> {{ result.analysis_date.split('T')[0] if result.analysis_date else 'Today' }}
+                        </span>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-end">
+                    <div class="glass-card p-3">
+                        {% if result.analysis_mode == 'ai' %}
+                            <i class="fas fa-robot fa-2x text-info mb-2"></i>
+                            <h6>AI ANALYSIS</h6>
+                            <small class="text-muted">Powered by Advanced AI</small>
+                        {% else %}
+                            <i class="fas fa-chart-bar fa-2x text-success mb-2"></i>
+                            <h6>SIMPLE ANALYSIS</h6>
+                            <small class="text-muted">Statistical Processing</small>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container py-5">
+        <!-- Quick Stats -->
+        {% if result.stats %}
+        <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card metric-card text-center p-4">
+                    <i class="fas fa-font metric-icon"></i>
+                    <div class="metric-value text-info">{{ "{:,}".format(result.stats.words) }}</div>
+                    <p class="text-muted mb-0">Words</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card metric-card text-center p-4">
+                    <i class="fas fa-paragraph metric-icon"></i>
+                    <div class="metric-value text-success">{{ "{:,}".format(result.stats.sentences) }}</div>
+                    <p class="text-muted mb-0">Sentences</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card metric-card text-center p-4">
+                    <i class="fas fa-align-left metric-icon"></i>
+                    <div class="metric-value text-warning">{{ "{:,}".format(result.stats.paragraphs) }}</div>
+                    <p class="text-muted mb-0">Paragraphs</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="glass-card metric-card text-center p-4">
+                    <i class="fas fa-clock metric-icon"></i>
+                    <div class="metric-value text-danger">{{ result.stats.reading_time_formatted if result.stats.reading_time_formatted else (result.stats.reading_time|string + 'm') }}</div>
+                    <p class="text-muted mb-0">Reading Time</p>
+                    {% if result.stats.reading_time_detailed %}
+                        <small class="text-info">{{ result.stats.reading_time_detailed }}</small>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Reading Time Analysis -->
+        {% if result.stats.reading_speeds %}
+        <div class="glass-card analysis-card">
+            <div class="card-header">
+                <h5><i class="fas fa-stopwatch"></i> Reading Time Analysis</h5>
+            </div>
+            <div class="p-4">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h6 class="text-info mb-3">Estimated Reading Times</h6>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="glass-card p-3 text-center">
+                                    <i class="fas fa-turtle text-warning mb-2"></i>
+                                    <h6>Careful Reading</h6>
+                                    <div class="h5 text-warning">{{ result.stats.reading_speeds.slow.formatted }}</div>
+                                    <small class="text-muted">200 WPM</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="glass-card p-3 text-center">
+                                    <i class="fas fa-walking text-info mb-2"></i>
+                                    <h6>Average Reading</h6>
+                                    <div class="h5 text-info">{{ result.stats.reading_speeds.average.formatted }}</div>
+                                    <small class="text-muted">250 WPM</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="glass-card p-3 text-center">
+                                    <i class="fas fa-running text-success mb-2"></i>
+                                    <h6>Speed Reading</h6>
+                                    <div class="h5 text-success">{{ result.stats.reading_speeds.fast.formatted }}</div>
+                                    <small class="text-muted">300 WPM</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        {% if result.stats.text_complexity %}
+                        <h6 class="text-info mb-3">Text Complexity</h6>
+                        <div class="glass-card p-3">
+                            <div class="mb-3">
+                                <strong>Difficulty Level:</strong>
+                                <span class="badge 
+                                    {% if result.stats.text_complexity.level == 'Beginner' %}bg-success
+                                    {% elif result.stats.text_complexity.level == 'Intermediate' %}bg-warning
+                                    {% else %}bg-danger{% endif %} ms-2">
+                                    {{ result.stats.text_complexity.level }}
+                                </span>
+                            </div>
+                            <div class="mb-2">
+                                <small class="text-muted">Complex Words:</small>
+                                <div class="progress mb-1" style="height: 8px;">
+                                    <div class="progress-bar bg-warning" style="width: {{ (result.stats.text_complexity.difficulty_ratio * 100)|round }}%"></div>
+                                </div>
+                                <small>{{ (result.stats.text_complexity.difficulty_ratio * 100)|round }}%</small>
+                            </div>
+                            <div class="mb-2">
+                                <small class="text-muted">Avg. Sentence Length:</small>
+                                <div class="h6 text-primary">{{ result.stats.text_complexity.avg_sentence_length }} words</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Main Content -->
+        <div class="row g-4">
+            <!-- Text Preview -->
+            <div class="col-lg-4">
+                <div class="glass-card analysis-card h-100">
+                    <div class="card-header">
+                        <h5><i class="fas fa-eye"></i> Text Preview</h5>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-preview">
+                            {{ text_preview }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Results -->
+            <div class="col-lg-8">
+                <!-- AI Analysis Result -->
+                {% if result.analysis_mode == 'ai' and result.analysis %}
+                <div class="glass-card analysis-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-robot"></i> AI Analysis</h5>
+                        {% if result.query %}
+                            <small class="text-muted">Query: {{ result.query }}</small>
+                        {% endif %}
+                    </div>
+                    <div class="p-4">
+                        <div class="ai-analysis">{{ result.analysis }}</div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Themes Analysis -->
+                {% if result.themes %}
+                <div class="glass-card analysis-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-theater-masks"></i> Themes Detected</h5>
+                    </div>
+                    <div class="p-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {% for theme, count in result.themes.items() %}
+                                        <span class="theme-badge">
+                                            {{ theme.title() }}: {{ count }}
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="chart-container">
+                                    <canvas id="themesChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Characters Analysis -->
+                {% if result.characters %}
+                <div class="glass-card analysis-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-users"></i> Characters Detected</h5>
+                    </div>
+                    <div class="p-4">
+                        <div class="row">
+                            {% for character in result.characters %}
+                                <div class="col-md-4 col-sm-6 mb-3">
+                                    <span class="character-badge">{{ character }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Word Frequency -->
+                {% if result.word_frequency %}
+                <div class="glass-card analysis-card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-bar"></i> Word Frequency Analysis</h5>
+                    </div>
+                    <div class="p-4">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="chart-container">
+                                    <canvas id="wordChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="word-table">
+                                    <table class="table table-dark table-borderless mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Word</th>
+                                                <th>Frequency</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for word, count in result.word_frequency[:10] %}
+                                            <tr>
+                                                <td>{{ word }}</td>
+                                                <td><span class="word-count-badge">{{ count }}</span></td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="glass-card analysis-card mt-5">
+            <div class="card-header">
+                <h5><i class="fas fa-download"></i> Export & Actions</h5>
+            </div>
+            <div class="p-4 text-center">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <a href="/download/json" class="export-btn d-block">
+                            <i class="fas fa-file-code"></i> Download JSON
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/download/txt" class="export-btn d-block">
+                            <i class="fas fa-file-alt"></i> Download Report
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/" class="export-btn d-block" style="background: rgba(72, 187, 120, 0.8);">
+                            <i class="fas fa-arrow-left"></i> Analyze Another
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="export-btn d-block w-100" onclick="shareResults()" style="background: rgba(255, 193, 7, 0.8);">
+                            <i class="fas fa-share-alt"></i> Share Results
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/futuristic.js') }}"></script>
+    <script>
+        // Chart.js Theme Configuration
+        Chart.defaults.color = '#ffffff';
+        Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.1)';
+
+        // Themes Chart
+        {% if result.themes %}
+        const themesCtx = document.getElementById('themesChart').getContext('2d');
+        new Chart(themesCtx, {
+            type: 'doughnut',
+            data: {
+                labels: {{ result.themes.keys() | list | tojson }},
+                datasets: [{
+                    data: {{ result.themes.values() | list | tojson }},
+                    backgroundColor: [
+                        'rgba(0, 212, 255, 0.8)',
+                        'rgba(183, 148, 246, 0.8)',
+                        'rgba(72, 187, 120, 0.8)',
+                        'rgba(255, 193, 7, 0.8)',
+                        'rgba(220, 53, 69, 0.8)',
+                        'rgba(255, 119, 198, 0.8)',
+                        'rgba(54, 162, 235, 0.8)',
+                        'rgba(255, 159, 64, 0.8)'
+                    ],
+                    borderColor: [
+                        '#00d4ff',
+                        '#b794f6',
+                        '#48bb78',
+                        '#ffc107',
+                        '#dc3545',
+                        '#ff77c6',
+                        '#36a2eb',
+                        '#ff9f40'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#ffffff',
+                            usePointStyle: true,
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#00d4ff',
+                        bodyColor: '#ffffff',
+                        borderColor: '#00d4ff',
+                        borderWidth: 1
+                    }
+                }
+            }
+        });
+        {% endif %}
+
+        // Word Frequency Chart
+        {% if result.word_frequency %}
+        const wordCtx = document.getElementById('wordChart').getContext('2d');
+        new Chart(wordCtx, {
+            type: 'bar',
+            data: {
+                labels: {{ (result.word_frequency[:8] | map(attribute=0) | list) | tojson }},
+                datasets: [{
+                    label: 'Frequency',
+                    data: {{ (result.word_frequency[:8] | map(attribute=1) | list) | tojson }},
+                    backgroundColor: 'rgba(0, 212, 255, 0.8)',
+                    borderColor: '#00d4ff',
+                    borderWidth: 2,
+                    borderRadius: 5,
+                    borderSkipped: false,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#ffffff'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#ffffff'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#00d4ff',
+                        bodyColor: '#ffffff',
+                        borderColor: '#00d4ff',
+                        borderWidth: 1
+                    }
+                }
+            }
+        });
+        {% endif %}
+
+        // Share Results Function
+        function shareResults() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Literary Analysis Results',
+                    text: 'Check out my literary analysis results from Literary Analyst Agent!',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback: copy to clipboard
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    showNotification('Link copied to clipboard!', 'success');
+                });
+            }
+        }
+
+        // Notification function
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.analysis-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Add particles effect
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.cssText = `
+                position: fixed;
+                width: 6px;
+                height: 6px;
+                background: linear-gradient(45deg, #00d4ff, #b794f6);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: -1;
+                opacity: 0.7;
+            `;
+            
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = window.innerHeight + 'px';
+            
+            document.body.appendChild(particle);
+            
+            const animation = particle.animate([
+                { transform: 'translateY(0px) rotate(0deg)', opacity: 0.7 },
+                { transform: `translateY(-${window.innerHeight + 100}px) rotate(360deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 4000 + 3000,
+                easing: 'linear'
+            });
+            
+            animation.onfinish = () => particle.remove();
+        }
+
+        setInterval(createParticle, 800);
+    </script>
+</body>
+</html>
